@@ -1,28 +1,28 @@
 ## Uber Pickup Clustering with PySpark
 
-A team project where we clustered Uber pickups in New York City (2014) by
-location to find the busiest pickup areas and times.
+Distributed analysis of 2014 New York City Uber pickup data to identify
+high-demand pickup zones and peak times.
 
-Instead of running Spark on one machine, we built our own Spark cluster from
-our 3 laptops, with one laptop as the master and the other two as workers,
-and ran the whole analysis on it.
+The analysis runs on a 3-node Apache Spark standalone cluster (1 master node,
+2 worker nodes) that the team configured and deployed, rather than on a
+single machine.
 
-**What we did**
-- Connected 3 laptops into one Spark standalone cluster (1 master, 2 workers)
-- Loaded the Uber pickup data into Spark DataFrames
-- Grouped pickups into 8 location clusters using K-means and Bisecting K-means (Spark MLlib)
-- Used Spark SQL to find pickups by hour, by cluster, by day of week and by time of day
-- Mapped the cluster centers and pickup hotspots with Folium
+**Overview**
+- Deployed and configured a 3-node Spark standalone cluster (1 master, 2 workers)
+- Ingested the Uber pickup data into Spark DataFrames
+- Segmented pickups into 8 geographic clusters using K-means and Bisecting K-means (Spark MLlib)
+- Analyzed pickup volume by hour, cluster, day of week and time of day with Spark SQL
+- Visualized cluster centroids and pickup hotspots on interactive maps with Folium
 
-**Files**
-- [uber_pickup_clustering.ipynb](uber_pickup_clustering.ipynb): the full analysis (clustering, Spark SQL queries, maps)
-- [spark_cluster_test.ipynb](spark_cluster_test.ipynb): connects to the master laptop and runs a test job on the cluster
-- [data_loading.ipynb](data_loading.ipynb): loads the merged pickup data into Spark
-- [data/](data): Uber pickup data from 2014, gzip compressed (pandas and Spark can read .csv.gz files directly)
+**Repository contents**
+- [uber_pickup_clustering.ipynb](uber_pickup_clustering.ipynb): full analysis (clustering, Spark SQL queries, maps)
+- [spark_cluster_test.ipynb](spark_cluster_test.ipynb): validates the connection to the Spark master and runs a test job across the cluster
+- [data_loading.ipynb](data_loading.ipynb): loads the merged pickup dataset into Spark
+- [data/](data): 2014 Uber pickup data, gzip compressed (readable directly by pandas and Spark)
 
 **Team:** [Vamsi Bhogaraju](https://github.com/vamsibhogaraju),
 [Sathya Santosh](https://github.com/SathyaSantosh77), [Sai Vishal](https://github.com/saivishal123)
 
-Original repo: [SathyaSantosh77/Uber-Data-Analysis-Pyspark](https://github.com/SathyaSantosh77/Uber-Data-Analysis-Pyspark)
+**Original repository:** [SathyaSantosh77/Uber-Data-Analysis-Pyspark](https://github.com/SathyaSantosh77/Uber-Data-Analysis-Pyspark)
 
 **Data source:** [Uber Pickups in New York City](https://www.kaggle.com/datasets/fivethirtyeight/uber-pickups-in-new-york-city) (FiveThirtyEight)
