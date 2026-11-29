@@ -4,11 +4,11 @@ Distributed analysis of 2014 New York City Uber pickup data to identify
 high-demand pickup zones and peak times.
 
 The analysis runs on a 3-node Apache Spark standalone cluster (1 master node,
-2 worker nodes) that the team configured and deployed, rather than on a
-single machine.
+2 worker nodes) that the team configured and deployed locally on its own
+machines over a local network, rather than on a single machine or a cloud service.
 
 **Overview**
-- Deployed and configured a 3-node Spark standalone cluster (1 master, 2 workers)
+- Deployed and configured a local 3-node Spark standalone cluster (1 master, 2 workers) over a local network
 - Ingested the Uber pickup data into Spark DataFrames
 - Segmented pickups into 8 geographic clusters using K-means and Bisecting K-means (Spark MLlib)
 - Analyzed pickup volume by hour, cluster, day of week and time of day with Spark SQL
